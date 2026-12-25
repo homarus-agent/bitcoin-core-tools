@@ -1,0 +1,23 @@
+# Local personal files and configs (keep real bitcoin.conf / backups here)
+private/
+*.local
+configs/bitcoin.conf
+
+# Wallet output contains private keys / recovery material - never commit.
+**/wallets/
+wallet.dat
+**/*.electrum.json
+
+# Cold-wallet / signing artifacts - never commit
+descriptors.json
+*-descriptors*.json
+quantum-hidden-descriptors*.json
+SECRET-backup.json
+unsigned.psbt
+signed-tx.hex
+*.psbt
+
+# Chain data, logs, scratch files
+bitcoin-regtest/
+*.log
+*.tmp

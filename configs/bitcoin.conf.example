@@ -1,0 +1,70 @@
+# ==========================================
+# Bitcoin Core - Mainnet configuration example
+# Copy to ~/.bitcoin/bitcoin.conf (or a custom -datadir) and edit the
+# placeholder addresses for your network. 192.0.2.x is a documentation
+# range (RFC 5737); replace it with real IPs if you use LAN peers.
+# ==========================================
+
+# Wallet
+disablewallet=0
+
+# Receive and change addresses: native SegWit (P2WPKH, bc1q...).
+# These are the defaults; set explicitly so they are documented and stable.
+addresstype=bech32
+changetype=bech32
+
+# Transaction index (optional; incompatible with pruning)
+txindex=1
+
+# Logging
+logtimestamps=1
+
+[main]
+# --- Server / RPC ---
+server=1
+
+# Optional: faster wallet rescans (Bitcoin Core v25+)
+blockfilterindex=1
+
+# Authentication: cookie auth is the default and needs no settings. It only
+# works for clients that can read the cookie file on this machine. For
+# clients elsewhere on the LAN, generate a hashed line with
+# share/rpcauth/rpcauth.py and uncomment it (never use a plaintext password):
+#rpcauth=REPLACE_WITH_OUTPUT_OF_rpcauth.py
+
+# RPC: localhost only by default.
+rpcbind=127.0.0.1
+rpcallowip=127.0.0.1
+
+# To also serve RPC on the LAN, uncomment these lines, replace 192.0.2.10
+# with this machine's LAN IP, and enable rpcauth above.
+#rpcbind=192.0.2.10
+#rpcallowip=192.0.2.0/24
+
+# --- Peer connection settings ---
+# Listen for incoming connections so LAN peers can connect to you.
+listen=1
+bind=0.0.0.0
+
+# Add a LAN peer in addition to normal peer discovery. Replace 192.0.2.20
+# with your peer's IP (mainnet P2P port is 8333).
+#addnode=192.0.2.20:8333
+
+# OPTIONAL: Connect ONLY to your LAN peer (no peer discovery).
+# Uncomment both lines; 'connect' makes 'addnode' and DNS seeding unused.
+#connect=192.0.2.20:8333
+#dnsseed=0
+
+# OPTIONAL: Grant the LAN subnet "download" permission.
+#whitelist=download@192.0.2.0/24
+
+# --- Performance / housekeeping ---
+# Database (UTXO) cache in MiB. Default is 450; 1000-2000 speeds up initial
+# sync. Tune to your machine's RAM (2000 suits ~14 GB).
+dbcache=2000
+
+# Peer connections (default 125).
+maxconnections=40
+
+# Maximum mempool size in MB (default 300).
+maxmempool=300

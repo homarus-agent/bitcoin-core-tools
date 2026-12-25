@@ -1,0 +1,44 @@
+# ==========================================
+# Bitcoin Core - Regtest configuration example
+# Copy to ~/.bitcoin/bitcoin.conf (or a custom -datadir) and edit as needed.
+# ==========================================
+
+# Network
+regtest=1
+
+# Wallet
+disablewallet=0
+
+# Transaction index
+txindex=1
+
+# Fee estimation fallback (BTC/kB)
+# Required on regtest: there is no fee history, so without this
+# wallet transactions fail with "Fee estimation failed".
+fallbackfee=0.0002
+
+# Logging
+logtimestamps=1
+
+[regtest]
+# Enable RPC server
+server=1
+
+# Authentication: cookie auth is the default. For RPC clients on other
+# machines, generate a hashed line with share/rpcauth/rpcauth.py and
+# uncomment it (never use a plaintext password):
+#rpcauth=REPLACE_WITH_OUTPUT_OF_rpcauth.py
+
+# RPC: localhost only by default. To serve the LAN, uncomment the lines
+# below, replace 192.0.2.10 with this machine's LAN IP, and enable rpcauth.
+rpcbind=127.0.0.1
+rpcallowip=127.0.0.1
+#rpcbind=192.0.2.10
+#rpcallowip=192.0.2.0/24
+
+# Accept inbound P2P connections from other regtest nodes
+listen=1
+
+# Connect to another regtest node (uncomment and set its LAN IP).
+# Only one side needs this; the link is bidirectional.
+#addnode=192.0.2.11:18444
