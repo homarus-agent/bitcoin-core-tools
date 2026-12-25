@@ -77,15 +77,23 @@ LAN RPC, generate a hashed `rpcauth` line (see the template comments) and keep
   the contents of symlinks.
 - Report security issues privately as described in [SECURITY.md](SECURITY.md).
 
-## Donations
-
-If you find this project useful, you can support its development with Bitcoin (native
-SegWit):
-
-```text
-bc1q6jskxdgjevhs407gw0th2k3tkzg092hsymu72d
-```
-
 ## License
 
 [MIT](LICENSE)
+
+
+## Donations
+
+If you find this project useful, you can support its development with Bitcoin (native SegWit):
+
+```
+bc1q6jskxdgjevhs407gw0th2k3tkzg092hsymu72d
+```
+
+Scan or tap:
+
+![Bitcoin donation QR code](.github/qrcode.png)
+
+## Disclaimer
+
+Educational software, provided as-is with no warranties. Use at your own risk.
