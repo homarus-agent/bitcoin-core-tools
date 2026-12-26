@@ -1,0 +1,23 @@
+# electrs configuration (keep private: it contains your RPC password)
+
+# Same values as rpcuser and rpcpassword in bitcoin.conf
+auth = "YOUR_USER:YOUR_PASSWORD"
+
+# Network: "bitcoin" means mainnet
+network = "bitcoin"
+
+# Bitcoin Core data directory (full path, "~" is not expanded)
+daemon_dir = "~/.bitcoin"
+
+# Bitcoin Core RPC and P2P addresses
+daemon_rpc_addr = "127.0.0.1:8332"
+daemon_p2p_addr = "127.0.0.1:8333"
+
+# Where electrs stores its index (needs plenty of free SSD space)
+db_dir = "~/.electrs/db"
+
+# Where wallets connect (local only)
+electrum_rpc_addr = "127.0.0.1:50001"
+
+# Log verbosity
+log_filters = "INFO"
