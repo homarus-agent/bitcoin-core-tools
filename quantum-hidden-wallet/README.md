@@ -72,3 +72,19 @@ share descriptors or an xpub — they let anyone derive every public key.
 
 - [Exporting wallets to Sparrow, Electrum, or BTCPay](exporting-wallets.md)
 - [Offline PSBT signing workflow](../docs/offline-psbt.md)
+
+## Donations
+
+If you find this project useful, you can support its development with Bitcoin.
+
+```
+bc1q6jskxdgjevhs407gw0th2k3tkzg092hsymu72d
+```
+
+Scan or tap:
+
+![Bitcoin donation QR code](bc1q6jskxdgjevhs407gw0th2k3tkzg092hsymu72d.png)
+
+## Disclaimer
+
+Educational software, provided as-is with no warranties. Use at your own risk.
