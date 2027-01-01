@@ -17,6 +17,6 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y shellcheck
       - name: Run shellcheck on all shell scripts
         run: |
-          files=(scripts/*.sh quantum-hidden-wallet/*.sh)
+          files=(node/*.sh node/tor/*.sh wallet/*.sh offline/*.sh electrs/*.sh)
           printf 'Checking: %s\n' "${files[@]}"
           shellcheck --shell=bash "${files[@]}"

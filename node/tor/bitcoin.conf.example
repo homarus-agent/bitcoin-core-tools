@@ -1,0 +1,41 @@
+# Example bitcoin.conf for a Tor-only Bitcoin Core node.
+# setup-tor-bitcoin.sh manages the block below and removes old active values
+# for the same keys elsewhere in the file.
+# For LAN access, prefer running setup-tor-bitcoin.sh with --lan-ip / --lan-rpc
+# instead of editing this block by hand.
+
+# BEGIN tor-bitcoin: core settings
+[main]
+server=1
+
+# Send all outbound peer traffic through the local Tor SOCKS proxy and only
+# connect to onion peers. No direct IPv4/IPv6 clearnet connections.
+proxy=127.0.0.1:9050
+onlynet=onion
+
+# Listen for inbound onion peers. bind=127.0.0.1 lets Tor reach the local
+# P2P listener for the onion service without exposing a clearnet listener.
+listen=1
+listenonion=1
+bind=127.0.0.1
+# Optional LAN P2P inbound (requires firewall allow for TCP 8333 from LAN):
+# bind=192.0.2.50
+
+# Let Bitcoin Core create its onion service through Tor's control port.
+torcontrol=127.0.0.1:9051
+
+# Do not ask the router to open ports or attempt local address discovery.
+upnp=0
+natpmp=0
+discover=0
+
+# Local RPC only by default.
+rpcbind=127.0.0.1
+rpcallowip=127.0.0.1
+# Optional LAN RPC (use setup-tor-bitcoin.sh --lan-ip IP --lan-rpc CIDR --rpc-user NAME):
+# rpcbind=192.0.2.50
+# rpcallowip=192.0.2.0/24
+# END tor-bitcoin: core settings
+
+# rpcauth entries are added outside the managed block by
+# setup-tor-bitcoin.sh --rpc-user NAME or setup-rpc-onion.sh.

@@ -1,0 +1,8 @@
+# Add/merge these settings into /etc/tor/torrc.
+# setup-tor-bitcoin.sh edits /etc/tor/torrc automatically, preserving unrelated
+# settings such as existing HiddenService entries, Bridges, and logging.
+
+SocksPort 127.0.0.1:9050
+ControlPort 127.0.0.1:9051
+CookieAuthentication 1
+CookieAuthFileGroupReadable 1

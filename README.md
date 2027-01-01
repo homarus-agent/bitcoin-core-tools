@@ -12,7 +12,7 @@ and wallet practices that keep public keys hidden until you spend.
 ## Requirements
 
 - **Bitcoin Core** — `-testnet4` and descriptor wallets need Core 28+; `sendall` (used by
-  the quantum-hidden-wallet demo) needs Core 24+. The examples were written with recent
+  the wallet demo) needs Core 24+. The examples were written with recent
   Core releases (31.x); older versions may need adjusted RPC commands.
 - **bash** 4+
 - **jq** (`sudo apt install jq`)
@@ -20,17 +20,14 @@ and wallet practices that keep public keys hidden until you spend.
 
 ## Repository map
 
+Organized by topic rather than file type:
+
 | Path | What it is |
 | --- | --- |
-| [`docs/core-tools.md`](docs/core-tools.md) | Plain-language tour of `bitcoind`, `bitcoin-cli`, `bitcoin-qt`, `bitcoin-tx`, and friends |
-| [`docs/regtest.md`](docs/regtest.md) | Regtest development guide: wallets, mining, transactions, reset |
-| [`docs/signet.md`](docs/signet.md) | Signet setup and faucet workflow |
-| [`docs/testnet4.md`](docs/testnet4.md) | Testnet4 setup and useful commands |
-| [`docs/offline-psbt.md`](docs/offline-psbt.md) | Air-gapped PSBT signing workflow (5 scripts) |
-| [`docs/bitcoin-tx-offline.md`](docs/bitcoin-tx-offline.md) | Low-level offline signing with `bitcoin-tx` |
-| [`configs/`](configs/) | Example `bitcoin.conf` templates for mainnet, regtest, signet, testnet4 |
-| [`scripts/`](scripts/) | Offline/online PSBT scripts, Bitcoin Core installer, permission hardening, firewall helper |
-| [`quantum-hidden-wallet/`](quantum-hidden-wallet/README.md) | Wallet setup, exposure checks, and regtest demos for "spend once, never reuse" |
+| [`node/`](node/) | Bitcoin node setup: installer, datadir copy helper, permission hardening, `bitcoin.conf` templates, guides for [core tools](node/core-tools.md), [regtest](node/regtest.md), [signet](node/signet.md), and [testnet4](node/testnet4.md), and [Tor-only node setup](node/tor/README.md) (including the LAN firewall script) |
+| [`wallet/`](wallet/README.md) | Wallet setup, exposure checks, regtest demos for "spend once, never reuse", plus [connecting wallets](wallet/connect.md) and [exporting wallets](wallet/exporting-wallets.md) |
+| [`offline/`](offline/offline-psbt.md) | Air-gapped signing: the 5-script [PSBT workflow](offline/offline-psbt.md) and low-level [`bitcoin-tx` guide](offline/bitcoin-tx-offline.md) |
+| [`electrs/`](electrs/readme.md) | Electrum server setup, configuration, lifecycle and diagnostic scripts |
 
 ## Quick start
 
@@ -41,7 +38,7 @@ and verify them, then install:
 
 ```bash
 sudo apt install jq
-./scripts/install-bitcoin.sh bitcoin-<version>-x86_64-linux-gnu.tar.gz
+./node/install-bitcoin.sh bitcoin-<version>-x86_64-linux-gnu.tar.gz
 ```
 
 The installer only unpacks and copies binaries; it does not verify checksums or
@@ -52,7 +49,7 @@ signatures for you.
 Copy a template to your Bitcoin Core data directory and edit placeholders/LAN IPs:
 
 ```bash
-cp configs/bitcoin.conf.example ~/.bitcoin/bitcoin.conf
+cp node/bitcoin.conf.example ~/.bitcoin/bitcoin.conf
 ```
 
 Templates use cookie authentication and bind RPC to localhost by default. If you need
@@ -61,20 +58,24 @@ LAN RPC, generate a hashed `rpcauth` line (see the template comments) and keep
 
 ### 3. Choose a workflow
 
-- **Learn on a fake chain:** [docs/regtest.md](docs/regtest.md), or run
-  [`quantum-hidden-wallet/regtest_demo.sh`](quantum-hidden-wallet/regtest_demo.sh).
-- **Keep keys offline:** [docs/offline-psbt.md](docs/offline-psbt.md).
-- **Keep public keys hidden until spend:** [quantum-hidden-wallet/README.md](quantum-hidden-wallet/README.md).
+- **Learn on a fake chain:** [node/regtest.md](node/regtest.md), or run
+  [`wallet/regtest_demo.sh`](wallet/regtest_demo.sh).
+- **Keep keys offline:** [offline/offline-psbt.md](offline/offline-psbt.md).
+- **Keep public keys hidden until spend:** [wallet/README.md](wallet/README.md).
+- **Run an Electrum server:** [electrs/readme.md](electrs/readme.md), then see
+  [wallet/connect.md](wallet/connect.md) to connect a wallet.
 
 ## Security notes
 
 - Never commit `SECRET-backup.json`, descriptor exports with private keys (`listdescriptors true`),
   `descriptors.json`, `unsigned.psbt`, `signed-tx.hex`, or wallet files. `.gitignore`
   covers common names, but check `git status` before every commit.
-- `scripts/setup-firewall.sh` intentionally resets UFW and must be reviewed/edited for
-  your network before running; see the notes at the top of the script.
-- `scripts/secure-bitcoin.sh` tightens permissions under `~/.bitcoin` but does not touch
+- `node/tor/setup-ufw-lan.sh` intentionally resets UFW and must be reviewed/edited for
+  your network before running; use `--dry-run` first and see `node/tor/README.md`.
+- `node/secure-bitcoin.sh` tightens permissions under `~/.bitcoin` but does not touch
   the contents of symlinks.
+- Keep real `electrs/electrs.toml` files private: they contain RPC credentials and are
+  ignored by git.
 - Report security issues privately as described in [SECURITY.md](SECURITY.md).
 
 ## License

@@ -5,7 +5,7 @@
 # Output: descriptors.json (safe to copy to the online machine, contains no private keys)
 #
 # Note: the wallet is created WITHOUT a passphrase. This is intended for an
-# air-gapped, physically secure machine. See docs/offline-psbt.md for the
+# air-gapped, physically secure machine. See offline-psbt.md for the
 # optional encryption steps.
 
 set -euo pipefail

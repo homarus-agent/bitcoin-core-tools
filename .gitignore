@@ -1,7 +1,9 @@
 # Local personal files and configs (keep real bitcoin.conf / backups here)
 private/
 *.local
-configs/bitcoin.conf
+node/bitcoin.conf
+bitcoin.conf
+electrs/electrs.toml
 
 # Wallet output contains private keys / recovery material - never commit.
 **/wallets/

@@ -10,11 +10,11 @@ Requirements: Bitcoin Core (`bitcoind`, `bitcoin-cli`), `jq` (`sudo apt install 
 
 | # | Machine | Script | Input → Output |
 | --- | --- | --- | --- |
-| 1 | Offline (once) | [`1-offline-setup.sh`](../scripts/1-offline-setup.sh) | → `descriptors.json` (public only) |
-| 2 | Online (once) | [`2-online-setup.sh`](../scripts/2-online-setup.sh) | `descriptors.json` → watch-only wallet `watch` |
-| 3 | Online | [`3-online-create-psbt.sh`](../scripts/3-online-create-psbt.sh) | `<address> <amount_BTC>` → `unsigned.psbt` |
-| 4 | Offline | [`4-offline-sign.sh`](../scripts/4-offline-sign.sh) | `unsigned.psbt` → `signed-tx.hex` |
-| 5 | Online | [`5-online-broadcast.sh`](../scripts/5-online-broadcast.sh) | `signed-tx.hex` → txid |
+| 1 | Offline (once) | [`1-offline-setup.sh`](1-offline-setup.sh) | → `descriptors.json` (public only) |
+| 2 | Online (once) | [`2-online-setup.sh`](2-online-setup.sh) | `descriptors.json` → watch-only wallet `watch` |
+| 3 | Online | [`3-online-create-psbt.sh`](3-online-create-psbt.sh) | `<address> <amount_BTC>` → `unsigned.psbt` |
+| 4 | Offline | [`4-offline-sign.sh`](4-offline-sign.sh) | `unsigned.psbt` → `signed-tx.hex` |
+| 5 | Online | [`5-online-broadcast.sh`](5-online-broadcast.sh) | `signed-tx.hex` → txid |
 
 Run each script from the directory that holds the transfer files, for example:
 

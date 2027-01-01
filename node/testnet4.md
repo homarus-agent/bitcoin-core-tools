@@ -36,4 +36,4 @@ Use a testnet4 faucet to send free test coins to your address. Testnet4 coins ca
 ## Ports
 
 - P2P: `48333`
-- RPC: `48332` (localhost only by default; see [configs/bitcoin.conf.testnet4](../configs/bitcoin.conf.testnet4))
+- RPC: `48332` (localhost only by default; see [bitcoin.conf.testnet4](bitcoin.conf.testnet4))

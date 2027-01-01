@@ -21,7 +21,7 @@ bitcoin-qt                # open the GUI
 bitcoin-qt -testnet4      # open it on testnet4 (fake coins)
 ```
 
-**bitcoin-tx** builds and inspects raw transactions offline. It never touches the network and is meant for advanced users (see [Offline signing with bitcoin-tx](bitcoin-tx-offline.md)).
+**bitcoin-tx** builds and inspects raw transactions offline. It never touches the network and is meant for advanced users (see [Offline signing with bitcoin-tx](../offline/bitcoin-tx-offline.md)).
 
 ```bash
 bitcoin-tx -create outaddr=0.001:YOUR_ADDRESS     # build a raw transaction
