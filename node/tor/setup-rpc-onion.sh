@@ -104,8 +104,9 @@ CONF="$(realpath -m -- "$CONF")"
 
 [[ "$RPC_USER" =~ ^[A-Za-z0-9._-]+$ ]] ||
    die "Invalid --rpc-user '$RPC_USER' (use letters, digits, '.', '_', '-')."
-[[ "$RPC_PORT" =~ ^[0-9]+$ ]] && ((10#$RPC_PORT >= 1 && 10#$RPC_PORT <= 65535)) ||
+if [[ ! "$RPC_PORT" =~ ^[0-9]+$ ]] || ((10#$RPC_PORT < 1 || 10#$RPC_PORT > 65535)); then
    die "Invalid --rpc-port: $RPC_PORT"
+fi
 RPC_PORT="$((10#$RPC_PORT))"
 [[ "$HS_DIR" == /* ]] || die "--service-dir must be an absolute path."
 HS_DIR="${HS_DIR%/}"

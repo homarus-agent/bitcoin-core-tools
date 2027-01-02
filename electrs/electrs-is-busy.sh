@@ -17,7 +17,7 @@ echo "read:  $(( (r2 - r1) / 10485760 )) MB/s"
 echo "write: $(( (w2 - w1) / 10485760 )) MB/s"
 
 echo "--- Open files ---"
-ls "/proc/$PID/fd" | wc -l
+find "/proc/$PID/fd" -mindepth 1 -maxdepth 1 | wc -l
 
 echo "--- Node height (compare with the electrs log) ---"
 bitcoin-cli getblockcount || echo "bitcoin-cli failed; check its RPC settings."
